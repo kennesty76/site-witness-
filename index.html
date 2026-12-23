@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiteWitness | Your eyes on the ground in Nigeria</title>
+<style>
+  /* Colours: change them here and the whole page follows */
+  :root{--bg:#f3f6f8;--ink:#14283a;--blue:#1d4e89;--yellow:#f2b705;--card:#fff}
+  @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1b26;--ink:#e8eef3;--blue:#8dbdf5;--card:#182938}}
+  body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  main{max-width:640px;margin:auto;padding:24px}
+  h1{font-size:2.2rem;line-height:1.15;margin:16px 0}
+  h2{color:var(--blue);margin-top:40px}
+  .btn{display:block;width:100%;box-sizing:border-box;background:var(--yellow);color:#14283a;border:0;border-radius:8px;padding:14px;font:700 1rem system-ui;text-align:center;text-decoration:none;cursor:pointer}
+  .proof{background:var(--card);border-left:6px solid var(--yellow);padding:12px 16px;margin:12px 0}
+  input,select,textarea{width:100%;box-sizing:border-box;padding:12px;margin:6px 0 14px;font:inherit;background:var(--card);color:var(--ink);border:1px solid #8899a6;border-radius:8px}
+</style>
+</head>
+<body>
+<main>
+  <strong>SiteWitness</strong>
+  <h1>Building in Nigeria from abroad? See what your money is really doing.</h1>
+  <p>I visit your site, check what's there and send you dated photos and video, so you don't have to rely on one person's word.</p>
+  <a class="btn" href="#request">Request a site check</a>
+
+  <h2>What I can do</h2>
+  <div class="proof"><b>Site visits:</b> photos and video of current progress.</div>
+  <div class="proof"><b>Material checks:</b> count blocks, cement and rods on site, and confirm market prices.</div>
+  <div class="proof"><b>Other errands:</b> deliveries, family visits and purchases.</div>
+
+  <h2>How it works</h2>
+  <ol>
+    <li>You send the location and what worries you.</li>
+    <li>We agree the price before any visit.</li>
+    <li>You get a dated report, or join by live video.</li>
+  </ol>
+  <p><small>I report what I can see. I'm not an engineer, surveyor or lawyer; use one for structural or land-title questions.</small></p>
+
+  <h2 id="request">Request a check</h2>
+  <form id="form">
+    <label>Your name <input id="name" required></label>
+    <label>Service
+      <select id="service"><option>Site visit</option><option>Material check</option><option>Other errand</option></select>
+    </label>
+    <label>Location and details <textarea id="details" rows="4" required></textarea></label>
+    <button class="btn">Send on WhatsApp</button>
+  </form>
+</main>
+
+<script>
+  // Put your WhatsApp number here: country code first, no + or leading 0
+  const PHONE = "2348103085815";
+
+  document.getElementById("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const get = id => document.getElementById(id).value;
+    const text = `Hello, I'm ${get("name")}. Service: ${get("service")}. Details: ${get("details")}`;
+    window.location.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+  });
+</script>
+</body>
+</html>
